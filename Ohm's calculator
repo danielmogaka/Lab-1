@@ -1,0 +1,43 @@
+# Ohm's Law Calculator - Lab 1
+# CIT 2118 Fundamentals of Computers
+# Student: Daniel [Your Reg No.]
+
+print("Welcome to Ohm's Law Calculator (enter 'q' to quit at any prompt)")
+
+while True:
+    print("\n" + "-" * 40)
+    
+    try:
+        # Get voltage
+        v_str = input("Enter voltage (V): ").strip()
+        if v_str.lower() == 'q':
+            print("Exiting program. Goodbye!")
+            break
+        voltage = float(v_str)
+        
+        # Get resistance
+        r_str = input("Enter resistance (Ohms): ").strip()
+        if r_str.lower() == 'q':
+            print("Exiting program. Goodbye!")
+            break
+        resistance = float(r_str)
+        
+        if resistance == 0:
+            print("Error: Resistance cannot be zero (division by zero)!")
+            continue
+        
+        # Calculations
+        current = voltage / resistance
+        power = voltage * current
+        
+        # Display results
+        print(f"\nResults:")
+        print(f"  Voltage    = {voltage:>10.3f} V")
+        print(f"  Resistance = {resistance:>10.3f} Ω")
+        print(f"  Current    = {current:>10.3f} A")
+        print(f"  Power      = {power:>10.3f} W")
+        
+    except ValueError:
+        print("Error: Please enter a valid number (or 'q' to quit).")
+    except Exception as e:
+        print(f"Unexpected error occurred: {e}")
